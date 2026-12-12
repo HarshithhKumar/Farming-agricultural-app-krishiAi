@@ -1,0 +1,35 @@
+{% extends 'layout.html' %}{% block body %}
+<div class="page-shell">
+  <div class="form-card result-card">
+    <div class="eyebrow">Recommendation ready</div>
+    <h1>Feed your field.</h1>
+    <div class="result-copy">{{ recommendation }}</div>
+    <h3>Why this recommendation?</h3>
+    <p>
+      Your {{ crop_name }} nutrient values were compared with the existing
+      fertilizer dataset targets. The recommendation uses the nutrient with the
+      largest relevant difference: {{ limiting_nutrient }}.
+    </p>
+    <p>
+      <strong>Your N/P/K:</strong> {{ nutrient_values['N'] }} / {{
+      nutrient_values['P'] }} / {{ nutrient_values['K'] }}<br /><strong
+        >Target N/P/K:</strong
+      >
+      {{ target_values['N'] }} / {{ target_values['P'] }} / {{
+      target_values['K'] }}
+    </p>
+    <h3>Transparent nutrient reasoning</h3>
+    <div class="xai-list">
+      <div class="xai-row"><strong>Nitrogen</strong> <span class="xai-separator">·</span> <span>{{ nutrient_differences['N'] }}</span> <span class="xai-separator">·</span> <small>{% if nutrient_differences['N'] > 0 %}below target{% elif nutrient_differences['N'] < 0 %}above target{% else %}on target{% endif %}</small></div>
+      <div class="xai-row"><strong>Phosphorus</strong> <span class="xai-separator">·</span> <span>{{ nutrient_differences['P'] }}</span> <span class="xai-separator">·</span> <small>{% if nutrient_differences['P'] > 0 %}below target{% elif nutrient_differences['P'] < 0 %}above target{% else %}on target{% endif %}</small></div>
+      <div class="xai-row"><strong>Potassium</strong> <span class="xai-separator">·</span> <span>{{ nutrient_differences['K'] }}</span> <span class="xai-separator">·</span> <small>{% if nutrient_differences['K'] > 0 %}below target{% elif nutrient_differences['K'] < 0 %}above target{% else %}on target{% endif %}</small></div>
+    </div>
+    <div class="notice"><strong>Decision basis:</strong> {{ limiting_nutrient }} has the largest gap from the selected crop's dataset target. Confirm with a current soil test before applying fertilizer.</div>
+    <a
+      class="button button-primary"
+      href="{{ url_for('fertilizer_recommendation') }}"
+      >Try another analysis →</a
+    >
+  </div>
+</div>
+{% endblock %}

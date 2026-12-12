@@ -1,0 +1,17 @@
+{% extends 'layout.html' %}
+{% block body %}
+<div class="page-shell">
+  <div class="form-card" data-reveal>
+    <div class="eyebrow">Soil intelligence</div>
+    <h1>Understand your soil.</h1>
+    <p>Upload a clear image of your soil to identify its type and see suitable crop guidance.</p>
+    <form method="POST" action="{{ url_for('soil_prediction') }}" enctype="multipart/form-data">
+      <div class="field">
+        <label for="soil_image">Soil image</label>
+        <input type="file" id="soil_image" name="soil_image" accept="image/png,image/jpeg" required>
+      </div>
+      <button class="button button-primary" data-loading-label="Analyzing…" type="submit">Analyze soil →</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+{% block body %}
+<div class="page-shell"><div class="form-card result-card" data-reveal>
+	<div class="eyebrow">Explainable crop recommendation</div>
+	<h1>Grow {{ crop }}.</h1>
+	<p class="result-copy">The model selected <strong>{{ crop }}</strong> from your measured soil and climate values.</p>
+	<h3>Why this recommendation?</h3>
+	<p>Explanation method: <strong>{{ explanation.method }}</strong>. The strongest inputs are shown below with their actual values.</p>
+	<div class="xai-list">{% for item in explanation.contributions %}<div class="xai-row"><strong>{{ item.feature | title }}</strong>&nbsp; <span class="xai-separator">|</span>&nbsp; <span>{{ item.value }}</span>&nbsp; <span class="xai-separator">|</span>&nbsp; <small>{{ item.direction }}</small></div>{% endfor %}</div>
+	{% if counterfactuals %}<h3>What could change it?</h3><p>Small changes to these inputs produced different model recommendations:</p><div class="xai-list">{% for item in counterfactuals %}<div class="xai-row"><strong>{{ item.feature | title }} {{ '+' if item.change > 0 else '' }}{{ item.change }}</strong>&nbsp; <span class="xai-separator">|</span>&nbsp; <span>→ {{ item.crop }}</span>&nbsp; <span class="xai-separator">|</span>&nbsp; <small>new value: {{ item.value }}</small></div>{% endfor %}</div>{% endif %}
+	<div class="notice"><strong>Use measured values:</strong> This is a model recommendation, not a guarantee of yield. Confirm soil readings and local agronomy conditions before planting.</div>
+	<div class="result-actions"><a class="button button-primary" href="{{ url_for('crop_recommend') }}">Try different values →</a><a class="button button-secondary" href="{{ url_for('fertilizer_recommendation') }}">Review nutrients</a></div>
+</div></div>
+{% endblock %}

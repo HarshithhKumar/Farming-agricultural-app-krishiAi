@@ -1,0 +1,59 @@
+{% extends 'layout.html' %}{% block body %}
+<div class="page-shell">
+  <div class="form-card result-card">
+    <div class="eyebrow">Plant health report</div>
+    <h1>{{ prediction['label'] }}</h1>
+    <div class="explanation-images">{% if image_base64 %}<div><img
+      src="data:image/png;base64,{{ image_base64 }}"
+      alt="Uploaded plant leaf"
+    /><small>Original image</small></div>{% endif %} {% if gradcam_url %}<div>
+    <h3>Model explanation</h3>
+    <img
+      src="{{ gradcam_url }}"
+      alt="Grad-CAM explanation highlighting influential leaf regions"
+    />
+    <small>Grad-CAM heatmap</small></div>
+    <p>
+      The highlighted regions indicate visual areas that contributed strongly to
+      the model's prediction. They are an explanation of model behavior, not
+      proof of causation.
+    </p>
+    {% endif %}</div>
+    <p>
+      <strong>Confidence:</strong> {{ (prediction['score'] * 100) | round(2) }}%
+    </p>
+    {% if prediction['score'] < 0.65 %}<div class="notice"><strong>Low-confidence result:</strong> retake the photo in daylight with the leaf filling most of the frame.</div>{% endif %}
+    <h3>Top model predictions</h3>
+    <div class="xai-list">{% for item in prediction_options %}<div class="xai-row"><strong>{{ item.label }}</strong> <span class="xai-separator">·</span> <span>{{ (item.score * 100) | round(1) }}%</span> <span class="xai-separator">·</span> <small>{% if loop.first %}selected result{% else %}alternative{% endif %}</small></div>{% endfor %}</div>
+    {% if weather %}
+    <p>
+      <strong>Fresh field weather:</strong> {{ weather['city'] }} · {{ weather['temperature'] }}°C ·
+      relative humidity {{ weather['humidity'] }}% · checked {{ weather['timestamp'] }}
+    </p>
+    {% elif request.form.get('city', '').strip() %}
+    <p><strong>Field weather:</strong> unavailable for this upload. Please check the city name and try again.</p>
+    {% else %}
+    <p><strong>Field weather:</strong> enter the field city on each upload to refresh weather guidance.</p>
+    {% endif %}
+    {% if weather_reasoning %}
+    <h3>Why weather changed the advice</h3>
+    <div class="xai-list">{% for reason in weather_reasoning %}<div class="xai-row"><strong>Weather context</strong> <span class="xai-separator">·</span> <span>→</span> <span class="xai-separator">·</span> <small>{{ reason }}</small></div>{% endfor %}</div>
+    {% endif %}
+    <h3>Why this result?</h3>
+    <p>The model identified visual patterns in the uploaded image that were most similar to the learned {{ prediction['label'] }} class.</p>
+    <p><strong>How to interpret confidence:</strong> A {{ (prediction['score'] * 100) | round(2) }}% score means the model strongly preferred this class among its learned classes; it does not guarantee the diagnosis.</p>
+    {% if fertilizer %}
+    <hr />
+    <h3>Suggested treatment</h3>
+    <p>
+      <strong>{{ fertilizer['fertilizer'] }}</strong><br />{{
+      fertilizer['details'] }}<br />{{ fertilizer['application_method'] }}
+    </p>
+    {% endif %}<a
+      class="button button-primary"
+      href="{{ url_for('disease_prediction') }}"
+      >Analyze another image →</a
+    >
+  </div>
+</div>
+{% endblock %}

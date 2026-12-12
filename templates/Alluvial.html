@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}{% block body %}
+<div class="page-shell">
+  <div class="form-card result-card">
+    <div class="eyebrow">Soil analysis complete</div>
+    <h1>{{ prediction or 'Alluvial' }} soil</h1>
+    <p>
+      Ideal crops include rice, wheat, sugarcane, maize, cotton, soyabean and
+      jute.
+    </p>
+    <h3>Why this result?</h3>
+    <p>
+      The soil model classified the uploaded image as Alluvial soil. This crop
+      suitability comes from the existing soil mapping and is a recommendation,
+      not a guarantee of yield.
+    </p>
+    <a class="button button-primary" href="{{ url_for('soil_prediction') }}"
+      >Analyze another soil image →</a
+    >
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}
+{% block body %}
+<div class="page-shell">
+	<div class="form-card result-card" data-reveal>
+		<div class="eyebrow">Image-based soil screening</div>
+		<h1>{{ prediction }} soil</h1>
+		<p class="result-copy">{{ profile.summary }}</p>
+
+		<div class="result-stat">
+			<strong>{{ confidence }}%</strong>
+			<span>model confidence</span>
+		</div>
+
+		<h3>What this means</h3>
+		<p>{{ profile.behavior }}</p>
+
+		<h3>Crops to consider</h3>
+		<div class="tag-list">
+			{% for crop in profile.crops %}<span class="tag">{{ crop }}{% if not loop.last %}, {% endif %}</span>{% endfor %}
+		</div>
+
+		{% if alternatives %}
+		<h3>Other model possibilities</h3>
+		<div class="xai-list">
+			{% for item in alternatives %}<div class="xai-row"><strong>{{ item.label }} soil</strong>&nbsp;|&nbsp;<span>{{ item.score }}%</span>&nbsp;|&nbsp;<small>{% if loop.first %}top prediction{% else %}alternative{% endif %}</small></div>{% endfor %}
+		</div>
+		{% if confidence < 65 %}<div class="notice"><strong>Low-confidence result:</strong> take another close, well-lit soil photo and compare it with a basic field or laboratory test.</div>{% endif %}
+		{% endif %}
+
+		<h3>Practical next steps</h3>
+		<ul class="result-list">
+			{% for action in profile.actions %}<li>{{ action }}</li>{% endfor %}
+		</ul>
+
+		<div class="notice">
+			<strong>Important:</strong> An image can suggest soil type and texture, but it cannot measure fertility.
+			Test pH, nitrogen, phosphorus, potassium, moisture, and salinity before making fertilizer decisions.
+		</div>
+
+		<div class="result-actions">
+			<a class="button button-primary" href="{{ url_for('soil_prediction') }}">Analyze another image →</a>
+			<a class="button button-secondary" href="{{ url_for('crop_recommend') }}">Use soil readings for crop advice</a>
+		</div>
+	</div>
+</div>
+{% endblock %}

@@ -42,7 +42,7 @@ The crop pickle was created with scikit-learn 1.9.1; that version is pinned in `
 
 `data/Crop_recommendation.csv` and `data/fertilizer.csv` are included as project data. The app's crop route uses the serialized Random Forest, not the CSV, for inference.
 
-The PlantVillage image dataset is **not** included. The local copy contains about 41,278 image files (652.8 MiB); it is for training and is not required for inference with the included PyTorch checkpoint. To train a replacement checkpoint with `train_plant_disease.py`, obtain a compatible dataset separately (for example, the [New Plant Diseases Dataset on Kaggle](https://www.kaggle.com/datasets/vipoooool/new-plant-diseases-dataset)) and place its class folders under `datasett/PlantVillage/`. The training script writes `model/plant_disease_model.pt`. The dataset is not stored in this repository; follow the dataset provider's terms when obtaining or redistributing it.
+The PlantVillage image dataset is included under `datasett/PlantVillage/`. This local copy contains about 41,278 image files (652.8 MiB); it is used for training and is not required for inference with the included PyTorch checkpoint. `train_plant_disease.py` reads the class folders there and writes `model/plant_disease_model.pt`. The dataset was sourced from a PlantVillage/New Plant Diseases collection; follow the dataset provider's terms when using or redistributing it.
 
 No verified application screenshot is currently included.
 
@@ -125,6 +125,8 @@ Open `http://localhost:5001`. The compose configuration does not create a separa
 ├── data/
 │   ├── Crop_recommendation.csv
 │   └── fertilizer.csv
+├── Data-processed/            # Processed CSV data
+├── datasett/PlantVillage/     # Plant disease training images
 ├── model/
 │   ├── RandomForest.pkl
 │   ├── SoilNet_93_86.h5
@@ -133,12 +135,13 @@ Open `http://localhost:5001`. The compose configuration does not create a separa
 ├── images/                    # Project and notebook image assets
 ├── static/                    # CSS, JavaScript, images, and translations
 ├── templates/                 # Flask/Jinja pages and result views
+├── test-code-for-model/       # Model loading and conversion utilities
 ├── test_disease_weather.py
 ├── train_plant_disease.py
 └── utils/                     # Disease, fertilizer, and model helpers
 ```
 
-Runtime-only directories (`instance/`, `uploads/`, and `static/generated/`) are created as needed and ignored by Git. The optional PlantVillage training data belongs under `datasett/PlantVillage/` and is also ignored.
+`PROJECT_DOCUMENTATION.md` contains additional project notes. Runtime-only directories (`instance/`, `uploads/`, and `static/generated/`) are created as needed and ignored by Git.
 
 ## Tests
 
@@ -155,5 +158,5 @@ The city-weather endpoint test uses the live weather fallback and therefore need
 - Image predictions are model outputs, not diagnoses; field conditions, image quality, and supported classes affect results.
 - The app is a prototype. Its SQLite storage and authentication setup are intended for local use, not a hardened multi-user production deployment.
 - Weather and chat integrations depend on external services and network availability.
-- PlantVillage training data is not bundled, and model accuracy claims are intentionally not made here.
+- The bundled PlantVillage images are training data and may not represent field conditions; model accuracy claims are intentionally not made here.
 - Useful next steps include deployment-focused security hardening, persistent database migrations, broader offline tests, model evaluation on field images, and accessible multilingual content review.

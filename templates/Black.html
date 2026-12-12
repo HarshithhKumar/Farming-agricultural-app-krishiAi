@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}{% block body %}
+<div class="page-shell">
+  <div class="form-card result-card">
+    <div class="eyebrow">Soil analysis complete</div>
+    <h1>{{ prediction or 'Black' }} soil</h1>
+    <p>
+      Ideal crops include wheat, jowar, millets, linseed, castor and sunflower.
+    </p>
+    <h3>Why this result?</h3>
+    <p>
+      The soil model classified the uploaded image as Black soil. Its
+      moisture-retention characteristics are commonly associated with these
+      crops, but suitability is a recommendation, not a guarantee.
+    </p>
+    <a class="button button-primary" href="{{ url_for('soil_prediction') }}"
+      >Analyze another soil image →</a
+    >
+  </div>
+</div>
+{% endblock %}

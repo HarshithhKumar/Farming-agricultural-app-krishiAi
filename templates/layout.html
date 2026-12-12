@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="{{ g.lang if g else 'en' }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title or 'KrishiAi — Smarter farming' }}</title>
+    <link
+      rel="icon"
+      href="{{ url_for('static', filename='images/planting.ico') }}"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/app.css') }}"
+    />
+    {% block head %}{% endblock %}
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    <header class="site-header" data-reveal>
+      <nav class="nav-shell" aria-label="Main navigation">
+        <a class="brand" href="{{ url_for('home') }}"
+          ><span class="brand-mark">✦</span
+          ><span>Krishi<span>Ai</span></span></a
+        >
+        <button
+          class="nav-toggle"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <div class="nav-menu">
+          <a
+            class="{% if request.endpoint in ['index', 'home', 'home_alias'] %}is-active{% endif %}"
+            href="{{ url_for('home') }}"
+            {%
+            if
+            request.endpoint
+            in
+            ['index', 'home', 'home_alias']
+            %}aria-current="page"
+            {%
+            endif
+            %}
+            >Home</a
+          >
+          <a
+            class="{% if request.endpoint == 'soil_prediction' %}is-active{% endif %}"
+            href="{{ url_for('soil_prediction') }}"
+            {%
+            if
+            request.endpoint == 'soil_prediction'
+            %}aria-current="page"
+            {%
+            endif
+            %}
+            >Soil</a
+          >
+          <a
+            class="{% if request.endpoint == 'crop_recommend' %}is-active{% endif %}"
+            href="{{ url_for('crop_recommend') }}"
+            {% if request.endpoint == 'crop_recommend' %}aria-current="page"{% endif %}
+            >Crop</a
+          >
+          <a
+            class="{% if request.endpoint in ['fertilizer_recommendation', 'fert_recommend'] %}is-active{% endif %}"
+            href="{{ url_for('fertilizer_recommendation') }}"
+            {%
+            if
+            request.endpoint
+            in
+            ['fertilizer_recommendation', 'fert_recommend']
+            %}aria-current="page"
+            {%
+            endif
+            %}
+            >Fertilizer</a
+          >
+          <a
+            class="{% if request.endpoint in ['disease_prediction'] %}is-active{% endif %}"
+            href="{{ url_for('disease_prediction') }}"
+            {%
+            if
+            request.endpoint
+            in
+            ['disease_prediction']
+            %}aria-current="page"
+            {%
+            endif
+            %}
+            >Disease</a
+          >
+          {% if session.get('email') %}
+          <a
+            class="{% if request.endpoint == 'dashboard' %}is-active{% endif %}"
+            href="{{ url_for('dashboard') }}"
+            >Dashboard</a
+          >
+          <a class="nav-cta" href="{{ url_for('logout') }}">Log out</a>
+          {% else %}
+          <a
+            class="{% if request.endpoint == 'login' %}is-active{% endif %}"
+            href="{{ url_for('login') }}"
+            >Log in</a
+          >
+          <a class="nav-cta" href="{{ url_for('register') }}">Get started</a>
+          {% endif %}
+          <label class="sr-only" for="language-select">Language</label>
+          <select
+            class="language-select"
+            id="language-select"
+            aria-label="Language"
+          >
+            <option value="en">EN</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+            <option value="te">తెలుగు</option>
+          </select>
+        </div>
+      </nav>
+    </header>
+    <main>
+      {% with messages = get_flashed_messages(with_categories=true) %}{% if
+      messages %}
+      <div class="flash-wrap" role="status">
+        {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}{% endwith %}{% block body %}{% endblock %}
+    </main>
+    <section class="weather-panel" aria-label="Current weather">
+      <div>
+        <strong>Field weather</strong
+        ><span class="weather-status" aria-live="polite"
+          >Check a city before planning field work.</span
+        >
+      </div>
+      <form class="weather-form">
+        <label class="sr-only" for="weather-city">City</label
+        ><input
+          id="weather-city"
+          name="city"
+          type="text"
+          placeholder="City, e.g. Hyderabad"
+          autocomplete="address-level2"
+          required
+        /><button type="submit">Check</button>
+      </form>
+      <div class="weather-result" aria-live="polite" hidden></div>
+    </section>
+    <section
+      class="chat-panel"
+      id="chat-panel"
+      aria-label="KrishiAi assistant"
+      hidden
+    >
+      <div class="chat-panel-header">
+        <div>
+          <strong>KrishiAi assistant</strong
+          ><small>Local agriculture guide</small>
+        </div>
+        <button class="chat-close" type="button" aria-label="Close assistant">
+          ×
+        </button>
+      </div>
+      <div class="chat-messages" aria-live="polite" aria-label="Conversation">
+        <div class="chat-message chat-message-bot">
+          Hi! Ask me about crops, soil, fertilizer, or plant health.
+        </div>
+      </div>
+      <form class="chat-form">
+        <label class="sr-only" for="chat-input"
+          >Message KrishiAi assistant</label
+        >
+        <input
+          id="chat-input"
+          name="message"
+          type="text"
+          autocomplete="off"
+          placeholder="Ask about your farm…"
+          required
+        />
+        <button type="submit" aria-label="Send message">Send</button>
+      </form>
+    </section>
+    <button
+      class="chatbot-fab"
+      type="button"
+      aria-label="Open KrishiAi assistant"
+      aria-expanded="false"
+      aria-controls="chat-panel"
+    >
+      ✦
+    </button>
+    <footer class="site-footer">
+      <div class="footer-brand">✦ Krishi<span>Ai</span></div>
+      <p>Empowering every farmer with intelligent decisions.</p>
+      <small>© 2024 KrishiAi · #WeAreFarmersVoice</small>
+    </footer>
+    <script>
+      window.__KRISHIAI_LANG__ = "{{ g.lang if g else 'en' }}";
+    </script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+# Start of Selection
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python environments, bytecode, and test/tool caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editor and JavaScript dependencies
+.vscode/
+node_modules/
+
+# Runtime data and generated files
+instance/
+uploads/
+static/generated/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+
+# Duplicated nested workspace copy
+/KrishiAI/
+/.venv/
+/flask-runtime*.err.log
+/flask-runtime*.out.log
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+# End of Selection

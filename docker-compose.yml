@@ -1,0 +1,28 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5001:5001"
+    environment:
+      FLASK_HOST: 0.0.0.0
+      PORT: "5001"
+      FLASK_DEBUG: "false"
+      SECRET_KEY: ${SECRET_KEY:-}
+      OPEN_WEATHER_APIKEY: ${OPEN_WEATHER_APIKEY:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_API_URL: ${LLM_API_URL:-https://api.openai.com/v1/chat/completions}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      DISEASE_MODEL: ${DISEASE_MODEL:-SanketJadhav/PlantDiseaseClassifier-Resnet50}
+    volumes:
+      - instance_data:/app/instance
+      - uploads_data:/app/uploads
+      - generated_data:/app/static/generated
+      - huggingface_cache:/home/app/.cache/huggingface
+
+volumes:
+  instance_data:
+  uploads_data:
+  generated_data:
+  huggingface_cache:
